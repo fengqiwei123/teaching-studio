@@ -33,9 +33,9 @@
     $('#question-card').replaceChildren(node('div','empty-state'));
     const e=$('#question-card .empty-state'); e.append(node('div','empty-icon','▤'),node('h3','','你的下一堂课，等待开讲'),node('p','','选择年份和课型，点击「随机抽一题」。'));
     const drawButton=node('button','button outline','开始抽题');drawButton.onclick=draw;e.append(drawButton);
-    $('#bank-mode').textContent=bank.every(q=>q.year==='原创演示')?'原创演示题库':'个人本地题库';
+    $('#bank-mode').textContent=bank.every(q=>q.year==='原创演示')?'原创演示题库':'高中英语真题库';
     $('#practice-view .page-heading p').textContent=bank.every(q=>q.year==='原创演示')?'先用原创演示题试一试，也可导入自己的真题库。':'随机抽一道真题，给自己一次站上讲台的机会。';
-    $('#bank-info').textContent=`当前题库共 ${bank.length} 道题。${bank.every(q=>q.year==='原创演示')?'目前展示原创演示题，可导入个人真题库。':'已加载个人题库。'}`;
+    $('#bank-info').textContent=`当前题库共 ${bank.length} 道题。${bank.every(q=>q.year==='原创演示')?'目前展示原创演示题，可导入个人真题库。':'已加载完整真题库，打开即可抽题。'}`;
     updateStats();resetTimer();
   }
   function pool() { return bank.filter(q=>(!$('#year-filter').value||q.year===$('#year-filter').value)&&(!$('#type-filter').value||q.type===$('#type-filter').value)&&(!$('#favorites-only').checked||state.favorites.includes(q.id))) }

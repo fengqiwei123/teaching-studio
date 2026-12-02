@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#143e38"><meta name="description" content="高中英语教资面试练习：随机抽题、备课计时、试讲复盘。题库在你的设备本地使用。"><title>开讲 · 高中英语面试练习室</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#143e38"><meta name="description" content="高中英语教资面试练习：随机抽题、备课计时、试讲复盘。内置 612 道题，打开即可练习。"><title>开讲 · 高中英语面试练习室</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <aside class="sidebar">
   <a class="brand" href="#practice"><span class="brand-icon">讲</span><span>开讲<span class="brand-en">TEACHING STUDIO</span></span></a>
@@ -28,7 +28,7 @@
 <section id="progress-view" hidden><div class="page-heading"><div class="eyebrow">ONE LESSON AT A TIME</div><h1>每一次开讲，都算数。</h1><p>回看练过的题目，留住自己的课堂思路。</p></div><div id="progress-stats" class="progress-stats"></div><div class="section-title"><h2>最近练习</h2><button id="export-progress" class="button outline small">导出练习备份</button></div><div id="history-list"></div></section>
 <footer><span>开讲 · Teaching Studio</span><span>专注练习，自在开讲。</span></footer>
 </main></div>
-<dialog id="bank-dialog"><div class="dialog-head"><h2>你的本地题库</h2><button id="close-dialog" class="icon-button" aria-label="关闭">×</button></div><p>导入 JSON 题库即可开始练习。文件在当前页面读取，不会上传到服务器；刷新页面后可重新导入。</p><p id="bank-info"></p><label class="button primary file-label">选择题库 JSON<input type="file" id="import-bank" accept=".json,application/json" hidden></label><button id="export-bank" class="button outline">导出当前题库</button><hr><h3>保留自己的进度</h3><p>更换浏览器或电脑前，可导出练习备份，保存收藏、笔记与完成记录。</p><label class="button outline file-label">恢复练习备份<input type="file" id="import-progress" accept=".json,application/json" hidden></label><p class="local-note">公开仓库默认附带原创演示题。个人资料生成的 local-bank.js 与 private/ 目录已在 .gitignore 中排除。</p></dialog>
+<dialog id="bank-dialog"><div class="dialog-head"><h2>你的本地题库</h2><button id="close-dialog" class="icon-button" aria-label="关闭">×</button></div><p>导入 JSON 题库即可开始练习。文件在当前页面读取，不会上传到服务器；刷新页面后可重新导入。</p><p id="bank-info"></p><label class="button primary file-label">选择题库 JSON<input type="file" id="import-bank" accept=".json,application/json" hidden></label><button id="export-bank" class="button outline">导出当前题库</button><hr><h3>保留自己的进度</h3><p>更换浏览器或电脑前，可导出练习备份，保存收藏、笔记与完成记录。</p><label class="button outline file-label">恢复练习备份<input type="file" id="import-progress" accept=".json,application/json" hidden></label><p class="local-note">本站已内置 612 道真题。也可以导入自己的 JSON 题库；笔记、收藏和练习进度分别保存在每位使用者的浏览器中。</p></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="demo-bank.js"></script><script src="local-bank.js" onerror="this.remove()"></script><script src="app.js"></script>
+<script src="demo-bank.js"></script><script src="bank-2.js"></script><script src="bank-3.js"></script><script src="bank-4.js"></script><script src="app.js"></script>
 </body></html>
