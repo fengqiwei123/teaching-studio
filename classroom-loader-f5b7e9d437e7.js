@@ -1,0 +1,7 @@
+'use strict';
+(()=>{const stage=document.getElementById('classroom-stage'),content=document.getElementById('classroom-content'),toggle=document.getElementById('classroom-toggle');let started=false,expanded=true;
+toggle.onclick=()=>{expanded=!expanded;content.hidden=!expanded;toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'收起课堂 −':'展开课堂 +';toggle.closest('.classroom').classList.toggle('classroom-collapsed',!expanded);document.dispatchEvent(new CustomEvent('ning:classroom-toggle',{detail:expanded}));if(expanded)start()};
+function script(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>{s.remove();reject(Error('课堂素材加载失败'))};document.head.append(s)})}
+async function start(){if(started||!expanded)return;started=true;try{if(!window.THREE)await script('three-r160.min.js');if(!window.startNingClassroom)await script('classroom-d606248f746f.js');window.startNingClassroom()}catch(error){started=false;const loading=document.getElementById('classroom-loading');loading.hidden=false;loading.textContent='教室暂时未能加载，题库仍可使用。';const retry=document.createElement('button');retry.textContent='重试课堂';retry.className='button outline';retry.onclick=()=>{loading.textContent='正在布置教室…';start()};loading.append(retry)}}
+const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}},{rootMargin:'0px'});observer.observe(stage);
+})();
