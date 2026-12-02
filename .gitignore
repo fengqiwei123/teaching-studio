@@ -1,0 +1,7 @@
+# Personal study content and local extraction products
+/local-bank.js
+/private/
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
